@@ -1,0 +1,213 @@
+*{box-sizing:border-box}
+
+html,body{
+  width:100%;height:100%;
+  margin:0;
+  overflow:hidden;
+  background:#0d1426;
+  color:#ffefc6;
+  font-family:"Songti SC","STSong",SimSun,serif;
+}
+
+button{color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:rgba(0,0,0,0)}
+
+/* 暗角，最后没用上 */
+.vignette{position:absolute;inset:0;background:radial-gradient(rgba(0,0,0,0),rgba(0,0,0,.4))}
+
+#scene{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  background:#0d1426;
+}
+
+.gold{
+  padding:12px 30px;
+  border:1px solid rgba(232,203,131,.55);
+  border-radius:30px;
+  background:rgba(26,32,54,.66);
+  color:#ffe9ae;
+  letter-spacing:.08em;
+}
+.gold:hover{background:rgba(42,50,78,.82)}
+.gold:disabled{opacity:.55;cursor:default}
+
+#curtain{
+  position:fixed;
+  inset:0;
+  z-index:2;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:24px;
+  background:radial-gradient(ellipse at center, rgba(13,20,38,.3), rgba(13,20,38,.88) 74%);
+  transition:opacity .8s;
+}
+#curtain.gone{opacity:0;pointer-events:none}
+
+#curtain h1{margin:0;font-size:54px;font-weight:500;letter-spacing:.12em;color:#ffe9ae;text-shadow:0 2px 24px rgba(8,12,34,.9)}
+#curtain p{margin:18px 0 0;font-size:15px;letter-spacing:.2em;color:#f3e3bd;text-shadow:0 1px 12px rgba(8,12,34,.9)}
+
+.fallback{margin-top:18px;font-size:14px;color:#ffe9ae}
+.fallback[hidden],#playHint[hidden]{display:none}
+
+#playHint{
+  position:fixed;left:0;right:0;bottom:28%;
+  margin:0;
+  z-index:4;
+  text-align:center;
+  font-size:15px;
+  letter-spacing:.12em;
+  color:#ffe9ae;
+  text-shadow:0 1px 12px #000;
+}
+
+#finale{
+  position:fixed;
+  inset:0;
+  z-index:3;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity 1.4s, visibility 1.4s;
+}
+#finale.show{opacity:1;visibility:visible;pointer-events:auto}
+
+.signature{
+  position:absolute;
+  left:6%;
+  bottom:24%;
+  max-width:32%;
+  text-shadow:0 2px 16px rgba(10,16,38,.9);
+}
+.signature h2{margin:0 0 .2em;font-size:42px;font-weight:500;letter-spacing:.08em;color:#ffe7a7}
+.signature p{margin:0;font-size:20px;letter-spacing:.06em;color:#f6e6c2}
+
+#starBtn{
+  position:absolute;
+  z-index:4;
+  width:68px;height:68px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:none;
+  transform:translate(-50%,-50%);
+}
+#starBtn::after{
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px solid rgba(255,232,172,.55);
+  border-radius:50%;
+  animation:halo 2.2s ease-in-out infinite;
+}
+
+@keyframes halo{
+  0%,100%{opacity:.25;transform:scale(.86)}
+  50%{opacity:.95;transform:scale(1.14)}
+}
+
+#tip{
+  position:absolute;
+  left:0;right:0;bottom:9%;
+  margin:0;
+  text-align:center;
+  font-size:14px;
+  letter-spacing:.16em;
+  color:#f1e2c0;
+  text-shadow:0 1px 10px #000;
+}
+
+/* 弹窗 */
+#wishModal{
+  position:fixed;
+  inset:0;
+  z-index:6;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(11,17,36,.62);
+}
+/* display:flex 会把 hidden 顶掉，只能 !important */
+#wishModal[hidden]{display:none !important}
+
+.panel{
+    position:relative;
+    width:380px;max-width:100%;
+    padding:26px 22px 22px;
+    border:1px solid rgba(232,203,131,.5);
+    border-radius:20px;
+    background:rgba(24,34,58,.96);
+    box-shadow:0 0 44px rgba(208,166,94,.22);
+    text-align:center;
+}
+.panel h2{margin:0 0 8px;font-size:22px;font-weight:500;color:#ffe5a7}
+.panel .sub{margin:0 0 18px;font-size:13px;line-height:1.7;color:#cfc0a2}
+.panel .close{
+  position:absolute;
+  top:6px;right:10px;
+  padding:4px 8px;
+  border:0;
+  background:none;
+  font-size:22px;
+  color:#d9c69c;
+}
+
+#codeInput,#msgBox{
+  display:block;width:100%;
+  border:1px solid rgba(222,195,127,.5);
+  border-radius:10px;
+  background:#10182f;
+  color:#f7ebd2;
+}
+
+#codeInput{
+  margin:0 0 18px;
+  padding:12px;
+  font-size:22px;
+  letter-spacing:.4em;
+  text-align:center;
+  color:#ffe8ac;
+}
+
+#msgBox{
+  min-height:112px;
+  margin:0 0 16px;
+  padding:12px 14px;
+  font-size:15px;
+  line-height:1.7;
+  resize:none;
+}
+
+.hint{min-height:18px;margin:10px 0 0;font-size:13px;color:#ffc79b}
+.hint.ok{color:#a9e2b6}
+
+#tools{
+  position:fixed;
+  right:14px;
+  bottom:14px;
+  z-index:9;
+  display:none;
+  gap:8px;
+}
+#tools.show{display:flex}
+#tools button{
+  padding:7px 13px;
+  font-size:13px;
+  border:1px solid rgba(228,196,127,.45);
+  border-radius:22px;
+  background:rgba(18,27,50,.72);
+  color:#ffeac0;
+}
+
+/* 密码框字太散，缩一点 */
+#codeInput{letter-spacing:.3em}
+
+@media (max-aspect-ratio:1/1){
+  .signature{left:6%;right:6%;bottom:18%;max-width:100%;text-align:center}
+  #curtain h1{font-size:40px}
+  #tip{bottom:11%}
+}

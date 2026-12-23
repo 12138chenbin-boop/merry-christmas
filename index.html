@@ -1,191 +1,21 @@
 <!DOCTYPE html>
-<!-- 22 号晚 -->
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0d1426">
 <title>圣诞快乐 · 林贞慧</title>
-<style>
-*{box-sizing:border-box}
-
-html,body{
-    margin:0;
-    height:100%;
-    overflow:hidden;
-    background:#0d1426;
-    color:#ffefc6;
-    font-family:"Songti SC","STSong",SimSun,serif;
-}
-
-#scene{
-  position:fixed;inset:0;width:100%;height:100%;
-  object-fit:cover;
-  background:#0d1426;
-}
-
-button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:rgba(0,0,0,0)}
-
-.gold{
-    padding:12px 30px;
-    border:1px solid rgba(232,203,131,.55);
-    border-radius:30px;
-    background:rgba(26,32,54,.66);
-    color:#ffe9ae;
-    letter-spacing:.08em;
-}
-
-.wrap{width:100%}
-#loading{display:none}
-.vignette{position:absolute;inset:0;background:radial-gradient(rgba(0,0,0,0),rgba(0,0,0,.4))}
-
-.gold:hover{background:rgba(42,50,78,.82)}
-.gold:disabled{opacity:.55;cursor:default}
-
-#curtain{
-  position:fixed;
-  inset:0;
-  z-index:2;
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  text-align:center;
-  padding:24px;
-  background:radial-gradient(ellipse at center, rgba(13,20,38,.3), rgba(13,20,38,.88) 74%);
-  transition:opacity .8s;
-}
-
-#curtain.gone{opacity:0;pointer-events:none}
-
-#curtain h1{margin:0;font-size:54px;font-weight:500;letter-spacing:.12em;color:#ffe9ae;text-shadow:0 2px 24px rgba(8,12,34,.9)}
-#curtain p{margin:18px 0 0;font-size:15px;letter-spacing:.2em;color:#f3e3bd;text-shadow:0 1px 12px rgba(8,12,34,.9)}
-
-.fallback{margin-top:18px;font-size:14px;color:#ffe9ae}
-.fallback[hidden]{display:none}
-
-#playHint{
-  position:fixed;left:0;right:0;bottom:28%;
-  margin:0;z-index:4;text-align:center;
-  font-size:15px;letter-spacing:.12em;color:#ffe9ae;
-  text-shadow:0 1px 12px #000;
-}
-#playHint[hidden]{display:none}
-
-#finale{
-  position:fixed;inset:0;z-index:3;
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
-  transition:opacity 1.4s, visibility 1.4s;
-}
-#finale.show{opacity:1;visibility:visible;pointer-events:auto}
-
-.signature{
-  position:absolute;left:6%;bottom:24%;max-width:32%;
-  text-shadow:0 2px 16px rgba(10,16,38,.9);
-}
-.signature h2{margin:0 0 .2em;font-size:42px;font-weight:500;letter-spacing:.08em;color:#ffe7a7}
-.signature p{margin:0;font-size:20px;letter-spacing:.06em;color:#f6e6c2}
-
-#starBtn{
-  position:absolute;z-index:4;
-  width:68px;height:68px;
-  padding:0;border:0;border-radius:50%;
-  background:none;
-  transform:translate(-50%,-50%);
-}
-#starBtn::after{
-  content:"";position:absolute;inset:8px;
-  border:1px solid rgba(255,232,172,.55);border-radius:50%;
-  animation:halo 2.2s ease-in-out infinite;
-}
-@keyframes halo{
-  0%,100%{opacity:.25;transform:scale(.86)}
-  50%{opacity:.95;transform:scale(1.14)}
-}
-
-#tip{
-  position:absolute;left:0;right:0;bottom:26px;
-  text-align:center;font-size:26px;letter-spacing:.16em;
-  color:#f1e2c0;text-shadow:0 1px 10px #000;
-}
-
-/* 弹窗 */
-/* 面板原来是往上抬 40px 的，手机上被键盘顶住，改掉
-#wishModal .panel{margin-top:-40px}
-*/
-#wishModal{position:fixed;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(11,17,36,.62)}
-#wishModal[hidden]{display:none}
-
-.panel{
-	position:relative;
-	width:380px;max-width:100%;
-	padding:26px 22px 22px;
-	border:1px solid rgba(232,203,131,.5);
-	border-radius:20px;
-	background:rgba(24,34,58,.96);;
-	box-shadow:0 0 44px rgba(208,166,94,.22);
-	text-align:center;
-}
-.panel h2{margin:0 0 8px;font-size:22px;font-weight:500;color:#ffe5a7}
-.panel .sub{margin:0 0 18px;font-size:13px;line-height:1.7;color:#cfc0a2}
-.panel .close{
-	position:absolute;top:6px;right:10px;
-	padding:4px 8px;border:0;background:none;
-	font-size:22px;color:#d9c69c;
-}
-
-#codeInput{
-	display:block;width:100%;margin:0 0 18px;padding:12px;
-	border:1px solid rgba(222,195,127,.55);border-radius:10px;
-	background:#10182f;color:#ffe8ac;
-	font-size:22px;letter-spacing:.4em;text-align:center;
-}
-
-#msgBox{
-	display:block;width:100%;min-height:112px;
-	margin:0 0 16px;padding:12px 14px;
-	border:1px solid rgba(222,195,127,.45);border-radius:12px;
-	background:#10182f;color:#f7ebd2;
-	font-size:15px;line-height:1.7;text-align:left;
-	resize:none;
-}
-
-.hint{min-height:18px;margin:10px 0 0;font-size:13px;color:#ffc79b}
-.hint.ok{color:#a9e2b6}
-
-#tools{
-  position:fixed;right:14px;bottom:14px;
-  z-index:9;
-  display:none;gap:8px;
-}
-#tools.show{display:flex}
-#tools button{
-  padding:7px 13px;font-size:13px;
-  border:1px solid rgba(228,196,127,.45);
-  border-radius:22px;
-  background:rgba(18,27,50,.72);
-  color:#ffeac0;
-}
-
-/* 上面写 26 太大，手机上顶到边了 */
-#tip{font-size:14px}
-
-@media (max-aspect-ratio:1/1){
-  .signature{left:6%;right:6%;bottom:18%;max-width:100%;text-align:center}
-  #tip{bottom:9%}
-  #curtain h1{font-size:40px}
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<video id='scene' src="scene.mp4" poster="start.jpg" playsinline webkit-playsinline preload="metadata"></video>
+<video id='scene' playsinline webkit-playsinline preload='metadata'></video>
 
 <div id="curtain">
   <h1>林贞慧</h1>
   <p>有人给你留了一份圣诞礼物</p>
   <button class="gold" id="openBtn">拆开礼物</button>
-  <a class="fallback" id="fallback" href="scene.mp4" hidden>画面打不开，点这里直接看视频</a>
+  <a class="fallback" id="fallback" hidden>画面打不开，点这里直接看视频</a>
 </div>
 
 <p id="playHint" hidden>点一下画面开始播放</p>
@@ -195,7 +25,11 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:rgb
     <h2>圣诞快乐</h2>
     <p>致亲爱的林贞慧</p>
   </div>
+  <!-- 片子里树顶那颗星星，点它 -->
   <button id="starBtn" aria-label="打开礼物"></button>
+  <!-- 一开始是贴一张 png 上去的，裁切一变就跑位
+  <img id="starBtn" src="star.png" alt="">
+  -->
   <p id="tip">轻触树顶的星星</p>
 </div>
 
@@ -204,190 +38,31 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:rgb
 </div>
 
 <div id="wishModal" hidden>
-  <div class="panel">
-    <button class="close" id="closeBtn" aria-label="关闭">&times;</button>
+    <div class="panel">
+        <button class="close" id="closeBtn" aria-label="关闭">&times;</button>
 
-    <section id="codePane">
-      <h2>只属于你的圣诞礼物</h2>
-      <p class="sub">输入六位数字，打开看看</p>
-      <form id="codeForm">
-        <input id="codeInput" type="password" inputmode="numeric" maxlength="6" placeholder="六位密码" required>
-        <button class="gold" type="submit">打开</button>
-        <p class="hint" id="codeHint"></p>
-      </form>
-    </section>
+        <section id="codePane">
+            <h2>只属于你的圣诞礼物</h2>
+            <p class="sub">输入六位数字，打开看看</p>
+            <form id="codeForm">
+                <input id="codeInput" type="password" inputmode="numeric" maxlength="6" placeholder="六位密码" autocomplete="off">
+                <button class="gold" type="submit">打开</button>
+                <p class="hint" id="codeHint"></p>
+            </form>
+        </section>
 
-    <section id="wishBox" hidden>
-      <h2>许个愿吧</h2>
-      <p class="sub">写下来，寄给我，我会看到的</p>
-      <form id="sendForm">
-        <textarea id="msgBox" maxlength="500" placeholder="想要什么，或者想跟我说什么…" required></textarea>
-        <button class="gold" type="submit" id="sendBtn">把愿望寄出去</button>
-        <p class="hint" id="sendHint"></p>
-      </form>
-    </section>
-  </div>
+        <section id="wishBox" hidden>
+            <h2>许个愿吧</h2>
+            <p class="sub">写下来，寄给我，我会看到的</p>
+            <form id="sendForm">
+                <textarea id="msgBox" maxlength="500" placeholder="想要什么，或者想跟我说什么…"></textarea>
+                <button class="gold" type="submit" id="sendBtn">把愿望寄出去</button>
+                <p class="hint" id="sendHint"></p>
+            </form>
+        </section>
+    </div>
 </div>
 
-<script>
-var pass = "920702";
-var FORM_URL = "https://formspree.io/f/xaeevowa";
-var ua = navigator.userAgent;
-var isWeixin = /MicroMessenger/i.test(ua);
-
-var video = document.getElementById('scene');
-var curtain = document.getElementById('curtain');
-var openBtn = document.getElementById('openBtn');
-var fallback = document.getElementById('fallback');
-var playHint = document.getElementById('playHint');
-var finale = document.getElementById('finale');
-var star = document.getElementById('starBtn');
-var tools = document.getElementById('tools');
-var soundBtn = document.getElementById('soundBtn');
-var replayBtn = document.getElementById('replayBtn');
-
-var modal = document.getElementById('wishModal');
-var codePane = document.getElementById('codePane');
-var wishBox = document.getElementById('wishBox');
-var codeForm = document.getElementById('codeForm');
-var codeInput = document.getElementById('codeInput');
-var codeHint = document.getElementById('codeHint');
-var sendForm = document.getElementById('sendForm');
-var msgBox = document.getElementById('msgBox');
-var sendHint = document.getElementById('sendHint');
-var sendBtn = document.getElementById('sendBtn');
-var closeBtn = document.querySelector('#closeBtn');
-
-// 星星在片子原始尺寸里的像素位置，横的 1400x730，竖的 1080x2400
-var isTall = innerHeight > innerWidth;
-var vw, vh, sx, sy;
-
-if (isTall) {
-  vw = 1080; vh = 2400; sx = 546; sy = 976;
-  video.src = 'scene-tall.mp4';
-  video.poster = 'start-tall.jpg';
-  fallback.href = 'scene-tall.mp4';
-} else {
-  vw = 1400; vh = 730; sx = 707; sy = 70;
-  video.src = 'scene.mp4';
-  video.poster = 'start.jpg';
-  fallback.href = 'scene.mp4';
-}
-
-// cover 会被裁掉一截，得先按撑满后的比例换算，直接写百分比一直偏
-function placeStar() {
-  var s = Math.max(innerWidth / vw, innerHeight / vh);
-  star.style.left = (innerWidth - vw * s) / 2 + sx * s + 'px';
-  star.style.top  = (innerHeight - vh * s) / 2 + sy * s + 'px';
-}
-
-function placeStarPercent() {
-  star.style.left = (sx / vw * 100) + '%';
-  star.style.top  = (sy / vh * 100) + '%';
-}
-
-placeStar();
-window.onresize = placeStar;
-window.addEventListener('orientationchange', placeStar);
-
-function playScene() {
-  playHint.hidden = true;
-  // video.muted = true;  静音才给自动播，可那样就没声了
-  var p = video.play();
-  if (p) {
-    p.catch(function () {
-      playHint.hidden = false;
-    });
-  }
-}
-
-video.addEventListener('click', function () {
-  if (video.paused) playScene();
-});
-
-video.addEventListener('ended', function () { finale.classList.add('show'); });
-
-video.addEventListener('error', function () { fallback.hidden = false; });
-
-openBtn.onclick = function () {
-  curtain.classList.add('gone');
-  tools.classList.add('show');
-  video.currentTime = 0;
-  playScene();
-};
-
-soundBtn.onclick = function () {
-  video.muted = !video.muted;
-  soundBtn.textContent = video.muted ? '开声音' : '关声音';
-};
-
-replayBtn.onclick = function () {
-  finale.classList.remove('show');
-  hideBox();
-  video.currentTime = 0;
-  playScene();
-};
-
-	function showBox(){
-		modal.hidden=false;
-		codePane.hidden=false;
-		wishBox.hidden=true;
-		codeHint.textContent='';
-		codeInput.value='';
-		codeInput.focus();
-	}
-
-var hideBox = function (){ modal.hidden = true }
-
-star.onclick = showBox;
-closeBtn.onclick = hideBox;
-
-modal.addEventListener("click", function (e) {
-  if (e.target === modal) hideBox();
-});
-
-codeInput.addEventListener('input', function(){
-  codeInput.value = codeInput.value.replace(/[^0-9]/g,'');
-  codeHint.textContent = '';
-});
-
-codeForm.addEventListener('submit', function (e) {
-  e.preventDefault();
-  if (codeInput.value !== pass) {
-    codeHint.textContent = '密码不对，再想想';
-    codeInput.value = '';
-    codeInput.focus();
-    return;
-  }
-  codePane.hidden = true;
-  wishBox.hidden = false;
-  msgBox.focus();
-});
-
-sendForm.onsubmit = async function (e) {
-	e.preventDefault();
-	var t2 = msgBox.value.trim();
-	if (!t2){ sendHint.textContent = '还没写呢'; return }
-
-	sendBtn.disabled = true;
-	sendHint.classList.remove('ok');
-	sendHint.textContent = '正在寄出…';
-	try {
-		const res = await fetch(FORM_URL, {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-			body: JSON.stringify({ message: t2, _subject: '圣诞网页上的一个愿望' })
-		});
-		if (!res.ok) throw new Error(res.status);
-		msgBox.value = '';
-		sendHint.textContent = '收到了，愿望已经寄出去 ♡';
-		sendHint.classList.add('ok');
-	} catch (err){
-		sendHint.textContent = '没发出去，网络好像不太行，再点一次试试';
-	}
-	sendBtn.disabled = false;
-};
-
-</script>
+<script src="script.js"></script>
 </body>
 </html>
